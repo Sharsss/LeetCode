@@ -7,15 +7,18 @@ stack<int>st,minst;
     
     void push(int value) {
         st.push(value);
-        if(minst.empty()||value<=minst.top()){
+        if(minst.empty()){
             minst.push(value);
+        }
+        else{
+            minst.push(min(minst.top(),value));
         }
     }
     
     void pop() {
-        if(minst.top()==st.top()){
+        
             minst.pop();
-        }
+        
         st.pop();
         return;
     }
