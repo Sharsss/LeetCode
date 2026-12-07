@@ -11,6 +11,7 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
+        if (!head || !head->next) return;
         int len=0;
         ListNode* temp=head;
         while(temp!=NULL){
