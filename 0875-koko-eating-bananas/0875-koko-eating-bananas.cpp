@@ -3,7 +3,7 @@ public:
     int minspeed(vector<int>&piles,int k,int h){
         long long hours=0;
         for(int pile : piles){
-            hours+=ceil((double)pile / k);
+            hours+=(pile+k-1LL)/k;
         }
         return hours<=h;
     }
