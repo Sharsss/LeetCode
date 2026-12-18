@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int minspeed(vector<int>&piles,int k,int h){
+        long long hours=0;
+        for(int pile : piles){
+            hours+=(pile+k-1LL)/k;
+        }
+        return hours<=h;
+    }
+    int minEatingSpeed(vector<int>& piles, int h) {
+        int low=1;
+        int high= *max_element(piles.begin(),piles.end());
+        while(low<high){
+            int mid=low+(high-low)/2;
+            if(minspeed(piles,mid,h)){
+                high=mid;
+            }
+            else{
+                low=mid+1;
+            }
+        }
+        return low;
+    }
+};
