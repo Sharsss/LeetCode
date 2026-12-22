@@ -6,37 +6,35 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
+ * right(right) {}
  * };
  */
 class Solution {
 public:
-    void BST(TreeNode* root,vector<int>&ans){
-        if(root==NULL) return;
-        queue<TreeNode*>q;
+    vector<int> rightSideView(TreeNode* root) {
+        vector<int> ans;
+        if (root == NULL)
+            return {};
+        queue<TreeNode*> q;
         q.push(root);
-        while(!q.empty()){
-            int size=q.size();
-            for(int i=0;i<size;i++){
-                TreeNode* node=q.front();
-                 q.pop();
-                if(i==size-1){
-                ans.push_back(node->val);
+        while (!q.empty()) {
+            int size = q.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode* node = q.front();
+                q.pop();
+                if (i == size - 1) {
+                    ans.push_back(node->val);
                 }
-               
-                if(node->left!=NULL){
+
+                if (node->left != NULL) {
                     q.push(node->left);
                 }
-                if(node->right!=NULL){
+                if (node->right != NULL) {
                     q.push(node->right);
                 }
             }
         }
-        return;
-    }
-    vector<int> rightSideView(TreeNode* root) {
-        vector<int>ans;
-        BST(root,ans);
         return ans;
     }
 };
