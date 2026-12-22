@@ -11,7 +11,7 @@
  */
 class Solution {
 public:
-    void Mode(map<int,int>&mp,TreeNode* root){
+    void Mode(unordered_map<int,int>&mp,TreeNode* root){
         if(root==NULL) return;
         Mode(mp,root->left);
         mp[root->val]++;
@@ -20,7 +20,7 @@ public:
     vector<int> findMode(TreeNode* root) {
         if(root==NULL) return {};
         vector<int>mode;
-        map<int,int>mp;
+        unordered_map<int,int>mp;
         Mode(mp,root);
         int max=INT_MIN;
         for(auto it : mp ){
