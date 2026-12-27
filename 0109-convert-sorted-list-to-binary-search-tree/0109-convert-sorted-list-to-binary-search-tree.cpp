@@ -21,19 +21,18 @@
  */
 class Solution {
 public:
-    TreeNode* solve(vector<int>&arr,int left,int right){
+    TreeNode* solve(vector<TreeNode*>&arr,int left,int right){
        if(left>right) return NULL;
        int mid=left+(right-left)/2;
-       TreeNode* root=new TreeNode(arr[mid]);
-       root->left=solve(arr,left,mid-1);
-       root->right=solve(arr,mid+1,right);
-       return root;
+       arr[mid]->left=solve(arr,left,mid-1);
+       arr[mid]->right=solve(arr,mid+1,right);
+       return arr[mid];
     }
     TreeNode* sortedListToBST(ListNode* head) {
-        vector<int>arr;
+        vector<TreeNode*>arr;
         ListNode* temp=head;
         while(temp!=NULL){
-            arr.push_back(temp->val);
+            arr.push_back(new TreeNode(temp->val));
             temp=temp->next;
         }
        return solve(arr,0,arr.size()-1);
